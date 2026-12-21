@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsc -p tsconfig.test.json && node --test .preview/test-build/tests/editions.test.js",
+    "test:routes": "node --test tests/routes.test.mjs"
   },
   "dependencies": {
     "@swc/helpers": "^0.5.19",

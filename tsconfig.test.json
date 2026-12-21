@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "target": "ES2020",
+    "noEmit": false,
+    "incremental": false,
+    "rootDir": ".",
+    "outDir": ".preview/test-build"
+  },
+  "include": ["src/content/editions/**/*.ts", "src/lib/**/*.ts", "tests/editions.test.ts"],
+  "exclude": ["node_modules", ".preview"]
+}

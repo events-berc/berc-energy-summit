@@ -1,12 +1,9 @@
 import type { MetadataRoute } from "next";
+import { editionPath, publishedEditions } from "@/content/editions";
+import { summitSiteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://bercsummit2026.com",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-  ];
+  return summitSiteUrl
+    ? publishedEditions.map(({ year }) => ({ url: new URL(editionPath(year), summitSiteUrl).href }))
+    : [];
 }

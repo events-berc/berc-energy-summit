@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# BERC Energy Summit
 
-## Getting Started
+Local 2027 homepage for the annual Summit, built with Next.js.
 
-First, run the development server:
+## Local preview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Use Node.js 20.9 or newer and npm:
+
+```sh
+npm ci
+npm run dev -- --hostname 127.0.0.1 --port 3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://127.0.0.1:3000. The server binds to the local computer only.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run build
+npm test
+npm run test:routes
+npx eslint src/app src/content src/lib src/components/summit tests
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`test:routes` requires both `npm test` and `npm run build` first. It starts an isolated local production server on an available port, checks routes and metadata, then stops it. The normal development preview is unaffected.
 
-## Learn More
+## Editing
 
-To learn more about Next.js, take a look at the following resources:
+- `src/content/editions/2027.ts`: 2027 event copy, dates, artwork, program, and contact.
+- `src/content/editions/index.ts`: published editions and the edition shown at `/`.
+- `src/content/editions/archives.ts`: external archive links, including the 2026 site.
+- `src/content/editions/types.ts`: required fields for every local edition.
+- `src/components/summit/v1/`: reusable page and scoped styles for the current design.
+- `src/app/[year]/page.tsx`: permanent year routes, generated from the registry.
+- `public/images/2027-grid-dusk.png`: generated hero image; see `docs/homepage-preview.md` for provenance.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+February 24–25, 2027 was confirmed by Tomas on December 21, 2026. The venue is UC Berkeley Haas School of Business, primarily Spieker Forum at Chou Hall. The detailed agenda and speakers remain to be announced.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Annual home and archives
 
-## Deploy on Vercel
+The intended permanent home is `bercenergysummit.com`. The homepage links to the existing 2026 site at https://bercsummit2026.com/. Original Summit components, headshots, sponsor assets, and agenda PDF remain in the repo for archival work. They are not presented as 2027 speakers or sponsors.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This pass is local only. No deployment, DNS, account, or domain changes were made. Leave `SUMMIT_SITE_URL` unset for previews; the metadata keeps the preview out of search indexing. Set it to the confirmed production origin only when preparing a separately authorized launch.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The homepage `/` shows the explicitly selected current edition. `/2027` is the permanent 2027 URL. Unregistered years return 404. Each year's metadata and canonical refer to its permanent URL; the production sitemap lists local year pages. The 2026 site remains an external archive; a local `/2026` page is not yet migrated.
+
+See [docs/annual-editions.md](docs/annual-editions.md) for the annual rollover checklist and design-version policy. The 2027 agenda uses concept A: topics grouped by day, with a developing-program notice and no tentative times or unannounced speakers. Edit the topic titles and descriptions in `2027.ts`.
