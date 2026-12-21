@@ -1,0 +1,11 @@
+.git
+.next
+.preview
+.vercel
+.claude
+node_modules
+.env*
+!.env.example
+docs
+*.log
+*.tsbuildinfo
