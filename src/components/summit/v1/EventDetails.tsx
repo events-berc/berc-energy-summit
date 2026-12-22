@@ -6,10 +6,10 @@ export default function EventDetails({ edition }: { edition: SummitEdition }) {
   const details = edition.eventDetails;
   if (!details) return null;
   return (
-    <section id="location" className={styles.supportSection} aria-labelledby="location-title">
+    <section id="location" className={styles.supportSection + " " + styles.lightSection} aria-labelledby="location-title">
       <div className={styles.container}>
         <p className={styles.programLabel}>Join us at Berkeley</p>
-        <h2 id="location-title" className={styles.sectionTitle}>Event Details</h2>
+        <h2 id="location-title" className={styles.sectionTitle}>Event details</h2>
         <div className={styles.detailsGrid}>
           <div className={styles.venueCard}>
             <h3 className={styles.subheading}>Venue information</h3>

@@ -29,7 +29,8 @@ export interface SummitEdition {
   location: string;
   organizer?: string;
   venue: string;
-  heroImage: string;
+  logo?: { src: string; width: number; height: number };
+  heroImage?: string;
   programTitle: string;
   programNote: string;
   programLabel?: string;

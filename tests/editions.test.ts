@@ -17,10 +17,12 @@ test("published edition records have unique years, matching registry keys and av
   assert.equal(new Set(editionLinks.map(({ year }) => year)).size, editionLinks.length);
   assert.ok(publishedEditions.includes(currentEdition));
   assert.equal(currentEdition.year, currentEditionYear);
-  for (const [year, edition] of Object.entries(editions)) {
+  for (const [year, record] of Object.entries(editions)) {
+    const edition: SummitEdition = record;
     assert.match(year, /^\d{4}$/);
     assert.equal(edition.year, year);
-    assert.ok(existsSync(`public${edition.heroImage}`), `Missing ${edition.heroImage}`);
+    if (edition.heroImage) assert.ok(existsSync(`public${edition.heroImage}`), `Missing ${edition.heroImage}`);
+    if (edition.logo) assert.ok(existsSync(`public${edition.logo.src}`), `Missing ${edition.logo.src}`);
     for (const day of edition.program) {
       assert.ok(day.dateTime.startsWith(`${year}-`), `Stale program date in ${year}`);
     }

@@ -14,9 +14,9 @@ The footer automatically lists editions earlier than the viewed year, newest fir
 
 ## Add the next Summit
 
-1. Copy `src/content/editions/2027.ts` to a new year file. Give the exported constant a matching name and retain `satisfies SummitEdition`.
+1. Copy `src/content/editions/2027.ts` to a new year file. Give the exported constant a matching name and retain `satisfies SummitEdition`. Supply that year's intact logo lockup; do not reuse the 2027 logo on a later edition.
 2. Update every edition-specific field, including `year`, `name`, all visible dates, program `dateTime` values, description, email, hero path, and program wording. The typed interface catches missing fields; tests also catch mismatched years and missing artwork. Start with broad topics while sessions are developing.
-3. Add new assets in a distinct year directory, for example `public/images/2028/hero.jpg`; point the record at `/images/2028/hero.jpg`. Preserve older paths. The existing 2027 asset path is retained to avoid breaking its page.
+3. Add new assets in a distinct year directory, for example `public/images/2028/hero.jpg`; point the record at `/images/2028/hero.jpg`. Both `heroImage` and the edition's `logo` record are optional. Omit `heroImage` for a solid Dark Azure hero; when present it receives the shared 66% overlay and 45%-95% fade. Preserve older asset paths. The generated 2027 pylon image is retained as an unused historical asset.
 4. If the current design is suitable, use `template: "v1"`. For a redesigned edition, create a sibling `src/components/summit/v2/` template with its own CSS module and theme variables, extend the template union in `types.ts`, and add its branch in `EditionPage.tsx`. Shared component changes affect every edition using that version: keep them to intentional shared fixes; use a new version for visual redesigns. Keep global CSS limited to basic resets and defaults.
 5. Import the new record into `index.ts` and add it to `editions`. Registration makes its year page public in the next build. Work on unregistered draft records until ready. Leave all earlier records registered.
 6. Change `currentEditionYear` when ready for `/` to show the new Summit. TypeScript requires it to be a registered key. The previous year stays at its existing route and is automatically listed in the new edition's footer.

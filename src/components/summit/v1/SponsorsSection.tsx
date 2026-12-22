@@ -7,10 +7,10 @@ export default function SponsorsSection({ edition }: { edition: SummitEdition })
   const sponsors = edition.sponsorship;
   if (!sponsors) return null;
   return (
-    <section id="sponsors" className={styles.supportSection + " " + styles.altSection} aria-labelledby="sponsors-title">
+    <section id="sponsors" className={styles.supportSection} aria-labelledby="sponsors-title">
       <div className={styles.container}>
         <p className={styles.programLabel}>Our supporters</p>
-        <h2 id="sponsors-title" className={styles.sectionTitle}>Sponsors &amp; Partners</h2>
+        <h2 id="sponsors-title" className={styles.sectionTitle}>Sponsors &amp; partners</h2>
         {sponsors.supporters.length ? (
           <ul className={styles.sponsorGrid}>
             {sponsors.supporters.map((supporter) => (

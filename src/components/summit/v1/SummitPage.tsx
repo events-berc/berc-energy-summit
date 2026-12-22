@@ -28,14 +28,15 @@ export default function SummitPage({ edition: summit, pastEditions, isCurrent }:
       <a className={styles.skipLink} href="#main-content">Skip to content</a>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <a className={styles.brand} href="#top">
+          <a className={styles.brand} href="#top" aria-label={summit.name}>
             <Image
-              src={site.logo}
+              src={summit.logo?.src ?? site.logo}
               alt=""
-              width={54}
-              height={28}
+              width={summit.logo?.width ?? 300}
+              height={summit.logo?.height ?? 156}
+              sizes="(max-width: 688px) 240px, 300px"
+              preload
             />
-            <span>{site.name}</span>
           </a>
           <nav aria-label="Main navigation" className={styles.nav}>
             {summit.themeOverview && <a href="#theme">Theme</a>}
@@ -50,7 +51,7 @@ export default function SummitPage({ edition: summit, pastEditions, isCurrent }:
 
       <main id="main-content">
         <section id="top" className={styles.hero} aria-labelledby="summit-title">
-          <div className={styles.heroArt} aria-hidden="true">
+          {summit.heroImage && <div className={styles.heroArt} aria-hidden="true">
             <Image
               src={summit.heroImage}
               alt=""
@@ -59,16 +60,16 @@ export default function SummitPage({ edition: summit, pastEditions, isCurrent }:
               preload
               className={styles.heroImage}
             />
-          </div>
+          </div>}
           <div className={styles.heroContent}>
             <p className={styles.eyebrow}>{summit.name}</p>
             <h1 id="summit-title">
-              {summit.theme.map((line) => <span key={line}>{line}</span>)}
+              {summit.theme.map((line, index) => <span key={line}>{index > 0 && " "}{line}{index === summit.theme.length - 1 && ":"}</span>)}
             </h1>
             <p className={styles.subtitle}>{summit.subtitle}</p>
             <p className={styles.eventDetails}>
-              <span>{summit.dates}</span>
-              <span>Venue: {summit.location}</span>
+              <span className={styles.datePill}>{summit.dates}</span>
+              <span>{summit.location}</span>
             </p>
             {summit.organizer && <p className={styles.organizer}>{summit.organizer}</p>}
             <a className={styles.button} href="#program">

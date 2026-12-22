@@ -7,10 +7,10 @@ export default function OrganizingTeam({ edition }: { edition: SummitEdition }) 
   const team = edition.team;
   if (!team) return null;
   return (
-    <section id="team" className={styles.supportSection} aria-labelledby="team-title">
+    <section id="team" className={styles.supportSection + " " + styles.lightSection} aria-labelledby="team-title">
       <div className={styles.container}>
         <p className={styles.programLabel}>The people behind the Summit</p>
-        <h2 id="team-title" className={styles.sectionTitle}>Organizing Team</h2>
+        <h2 id="team-title" className={styles.sectionTitle}>Organizing team</h2>
         <p className={styles.description}>{team.description}</p>
         {team.members.length ? (
           <ul className={styles.teamGrid}>

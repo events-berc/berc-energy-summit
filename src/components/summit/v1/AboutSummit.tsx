@@ -5,7 +5,7 @@ export default function AboutSummit({ edition }: { edition: SummitEdition }) {
   const about = edition.aboutSummit;
   if (!about) return null;
   return (
-    <section id="about" className={styles.supportSection} aria-labelledby="about-title">
+    <section id="about" className={styles.supportSection + " " + styles.lightSection} aria-labelledby="about-title">
       <div className={styles.container}>
         <div className={styles.sectionIntro}>
           <div>

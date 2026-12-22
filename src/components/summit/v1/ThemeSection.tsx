@@ -4,7 +4,7 @@ import styles from "./summit.module.css";
 export default function ThemeSection({ edition }: { edition: SummitEdition }) {
   const overview = edition.themeOverview;
   return (
-    <section id={overview ? "theme" : "about"} className={styles.about} aria-labelledby="theme-title">
+    <section id={overview ? "theme" : "about"} className={styles.about + " " + styles.lightSection} aria-labelledby="theme-title">
       <div className={styles.container}>
         <div className={styles.aboutGrid}>
           <div>

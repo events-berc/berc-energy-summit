@@ -68,10 +68,12 @@ test("each published year has its own metadata and image; unregistered years ret
     const html = await response.text();
     assert.equal(response.status, 200);
     assert.ok(html.includes(`<title>${edition.name} |`));
-    const image = await fetch(`${baseUrl}${edition.heroImage}`);
-    assert.equal(image.status, 200);
-    assert.match(image.headers.get("content-type"), /^image\//);
-    await image.body?.cancel();
+    for (const path of [edition.heroImage, edition.logo?.src].filter(Boolean)) {
+      const image = await fetch(`${baseUrl}${path}`);
+      assert.equal(image.status, 200);
+      assert.match(image.headers.get("content-type"), /^image\//);
+      await image.body?.cancel();
+    }
   }
   for (const year of ["9999", "2027-extra", "constructor", "2026"]) {
     const response = await fetch(`${baseUrl}/${year}`);
