@@ -38,7 +38,9 @@ February 24–25, 2027 was confirmed by Tomas on December 21, 2026. The venue is
 
 The intended permanent home is `bercenergysummit.com`. The homepage links to the existing 2026 site at https://bercsummit2026.com/. Original Summit components, headshots, sponsor assets, and agenda PDF remain in the repo for archival work. They are not presented as 2027 speakers or sponsors.
 
-This pass is local only. No deployment, DNS, account, or domain changes were made. Leave `SUMMIT_SITE_URL` unset for previews; the metadata keeps the preview out of search indexing. Set it to the confirmed production origin only when preparing a separately authorized launch.
+The review site is https://berc-summit-2027-preview.vercel.app, hosted in the separate Vercel project `tomas-project2/berc-summit-2027-preview`. Its production branch is `summit-2027-preview`, so pushes to that branch update the shared review address. Vercel's environment label is Production within this review project; the Summit's custom domain is not connected. GitHub `main` remains unchanged.
+
+Leave `SUMMIT_SITE_URL` unset for previews; the metadata marks the site noindex. Set it to the confirmed production origin only when preparing a separately authorized launch. `.vercelignore` excludes local credentials, temporary reference tooling, documentation, and build artifacts from CLI uploads. Images under `public/images` are included and served by the deployed site.
 
 The homepage `/` shows the explicitly selected current edition. `/2027` is the permanent 2027 URL. Unregistered years return 404. Each year's metadata and canonical refer to its permanent URL; the production sitemap lists local year pages. The 2026 site remains an external archive; a local `/2026` page is not yet migrated.
 
