@@ -15,6 +15,7 @@
   --summit-font: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
   --summit-display: "Saira Expanded", sans-serif;
   --summit-h1: 56px;
+  --summit-event-name: 28px;
   --summit-h2: 36px;
   --summit-h3: 24px;
   --summit-body: 18px;
@@ -77,7 +78,7 @@
 .heroArt::after { z-index: 0; content: ""; background: var(--summit-photo-treatment); }
 .heroImage { object-fit: cover; object-position: center 52%; }
 .heroContent { width: min(100%, 67rem); }
-.eyebrow { margin: 0 auto 1.4rem; font-size: var(--summit-small); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+.eyebrow { margin: 0 auto 1.4rem; font-size: var(--summit-event-name); font-weight: 700; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; }
 .hero h1 { margin: 0; color: var(--summit-yellow); font-family: var(--summit-display); font-size: var(--summit-h1); font-weight: 900; line-height: 1.15; word-spacing: -0.08em; text-transform: uppercase; }
 .hero h1 span { display: block; }
 .subtitle { margin: 1.3rem auto 0; font-size: var(--summit-h3); line-height: 1.4; text-wrap: balance; }
@@ -88,6 +89,8 @@
 
 .button, .outlineButton { display: inline-flex; justify-content: center; align-items: center; gap: 0.7rem; min-height: 48px; border: 2px solid transparent; border-radius: var(--summit-pill); padding: 0.6rem 1.5rem; font-size: var(--summit-body); font-weight: 700; font-style: italic; line-height: 1.4; text-align: center; text-transform: uppercase; }
 .button { margin-top: 1.8rem; background: var(--summit-yellow); color: var(--summit-azure); }
+.heroActions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.8rem; }
+.heroActions .button { margin-top: 0; }
 .button:hover { background: var(--summit-white); text-decoration: underline; text-underline-offset: 0.2em; }
 .outlineButton { border-color: var(--summit-white); color: var(--summit-white); }
 .outlineButton:hover { background: var(--summit-white); color: var(--summit-azure); }
@@ -180,7 +183,7 @@
   .nav { justify-content: center; }
 }
 @media (max-width: 43rem) {
-  .edition { --summit-h1: 34px; }
+  .edition { --summit-h1: 34px; --summit-event-name: 22px; }
   .container, .headerInner { width: calc(100% - 2rem); }
   .headerInner { gap: 0.25rem; padding-block: 0.5rem; }
   .brand { padding: 1.25rem; }

@@ -72,9 +72,21 @@ export default function SummitPage({ edition: summit, pastEditions, isCurrent }:
               <span>{summit.location}</span>
             </p>
             {summit.organizer && <p className={styles.organizer}>{summit.organizer}</p>}
-            <a className={styles.button} href="#program">
-              Explore the program <ArrowDown size={18} aria-hidden="true" />
-            </a>
+            {summit.registrationUrl ? (
+              <div className={styles.heroActions}>
+                <a className={styles.button} href={summit.registrationUrl} target="_blank" rel="noopener noreferrer">
+                  Register for the Summit <ArrowUpRight size={18} aria-hidden="true" />
+                  <span className={styles.srOnly}> (opens in a new tab)</span>
+                </a>
+                <a className={styles.outlineButton} href="#program">
+                  Explore the program <ArrowDown size={18} aria-hidden="true" />
+                </a>
+              </div>
+            ) : (
+              <a className={styles.button} href="#program">
+                Explore the program <ArrowDown size={18} aria-hidden="true" />
+              </a>
+            )}
             {summit.programAnnouncement && (
               <p className={styles.heroNote}>{summit.programAnnouncement}</p>
             )}
@@ -143,6 +155,7 @@ export default function SummitPage({ edition: summit, pastEditions, isCurrent }:
           <div>
             <h2>Explore</h2>
             <ul className={styles.archiveList}>
+              {summit.registrationUrl && <li><a className={styles.textLink} href={summit.registrationUrl} target="_blank" rel="noopener noreferrer">Register for the Summit <ArrowUpRight size={16} aria-hidden="true" /><span className={styles.srOnly}> (opens in a new tab)</span></a></li>}
               {summit.organization && <li><a className={styles.textLink} href="#about-berc">About BERC</a></li>}
               {summit.team && <li><a className={styles.textLink} href="#team">Organizing team</a></li>}
               {summit.eventDetails && <li><a className={styles.textLink} href="#location">Event details</a></li>}

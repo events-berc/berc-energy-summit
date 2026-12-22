@@ -16,6 +16,7 @@ export const edition2027 = {
   programTitle: "A first look at the program",
   programNote: "Our program is taking shape. Topics below reflect our developing agenda; sessions and speakers will be announced as they are finalized.",
   programAnnouncement: "Full agenda and speaker announcements coming soon.",
+  registrationUrl: "https://luma.com/BERCSUMMIT2027",
   description:
     "The Summit is organized by the Berkeley Energy & Resources Collaborative (BERC), a student-run organization with members from graduate programs across UC Berkeley. It brings together students, researchers, policymakers, and industry leaders to ask how we can keep today’s energy system reliable and affordable while building the one we need next.",
   email: "energy_summit-berc@berkeley.edu",

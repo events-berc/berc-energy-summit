@@ -35,6 +35,7 @@ export interface SummitEdition {
   programNote: string;
   programLabel?: string;
   programAnnouncement?: string;
+  registrationUrl?: string;
   description: string;
   email: string;
   themes: readonly { title: string; description: string }[];

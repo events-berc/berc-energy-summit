@@ -54,6 +54,12 @@ test("home and permanent current-year page agree; the program anchor and archive
   assert.ok(yearPage.includes('id="program"'));
   assert.ok(yearPage.includes('href="#program"'));
   assert.ok(yearPage.includes("Explore the program"));
+  if (currentEdition.registrationUrl) {
+    for (const page of [home, yearPage]) {
+      assert.ok(page.includes(`href="${currentEdition.registrationUrl}"`));
+      assert.ok(page.includes("Register for the Summit"));
+    }
+  }
   assert.ok(yearPage.includes('href="https://bercsummit2026.com/"'));
   const canonical = yearPage.match(/<link rel="canonical" href="([^"]+)"/);
   if (canonical) {
