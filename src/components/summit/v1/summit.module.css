@@ -183,7 +183,8 @@
   .nav { justify-content: center; }
 }
 @media (max-width: 43rem) {
-  .edition { --summit-h1: 34px; --summit-event-name: 22px; }
+  /* Fit an unbroken title phrase even at a 320px phone width. */
+  .edition { --summit-h1: clamp(24px, calc(10vw - 3.2px), 34px); --summit-event-name: 22px; }
   .container, .headerInner { width: calc(100% - 2rem); }
   .headerInner { gap: 0.25rem; padding-block: 0.5rem; }
   .brand { padding: 1.25rem; }
@@ -191,7 +192,7 @@
   .nav { column-gap: 1.3rem; }
   .hero { min-height: unset; padding: 2.5rem 1rem 4rem; }
   .hero h1 { overflow-wrap: normal; }
-  .hero h1 span { display: inline; }
+  .hero h1 span { display: block; white-space: nowrap; }
   .subtitle { font-size: var(--summit-body); }
   .heroImage { object-position: 58% center; }
   .aboutGrid, .programGrid, .programHeader, .sectionIntro, .detailsGrid, .arrivalGrid { grid-template-columns: 1fr; }

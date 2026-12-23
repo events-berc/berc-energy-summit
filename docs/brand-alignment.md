@@ -23,6 +23,6 @@ The main event location is written as University of California, Berkeley. Detail
 
 ## Exceptions and pending assets
 
-- At 320px the headline wraps to three lines to preserve the requested 34px size and unmodified font proportions. It fits in two lines at 390px and desktop widths. This is the one intentional departure from the PDF's two-line maximum.
+- At Tomas's request, the mobile headline now keeps each phrase on its own line, including the complete "Mid-Transition:" phrase. It stays at 34px on standard phones and scales down to approximately 29px at 320px to avoid splitting the phrase or causing horizontal overflow. This narrow-phone size adjustment supersedes the PDF's fixed 34px mobile size.
 - The supplied hero photograph replaces the interim solid background. The original files and pre-tinted reference are retained in the ignored local `.preview/brand/latest` folder. The newer square logo exports have large transparent margins; the existing toolkit lockups remain in use at their correct visible width.
 - The migration session confirmed that BERC accepted a repository transfer and imported it into a new Vercel project. GitHub metadata independently identifies `events-berc/berc-energy-summit` as the transferred, non-fork repository. The local `origin` now uses that address. The branding and hero changes are prepared for `summit-2027-preview`; domain and hosting configuration remain separate from this update.
