@@ -10,6 +10,7 @@ export interface SummitSupporter {
   name: string;
   logo: string;
   url?: string;
+  tier?: "Gold" | "Silver" | "Bronze";
 }
 
 export interface SummitTeamMember {

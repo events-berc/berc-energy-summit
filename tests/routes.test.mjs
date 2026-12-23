@@ -110,6 +110,20 @@ test("section navigation resolves uniquely and pending sections do not publish l
     assert.ok(html.includes(currentEdition.sponsorship.announcement));
     assert.ok(!html.includes("/images/sponsors/"), "Past-year sponsor logos must not appear as current supporters");
   }
+  const sponsorSection = html.match(/<section id="sponsors"[\s\S]*?<\/section>/)?.[0] ?? "";
+  for (const supporter of currentEdition.sponsorship?.supporters ?? []) {
+    const name = supporter.name.replaceAll("&", "&amp;");
+    assert.ok(sponsorSection.includes(`alt="${name}"`), `Missing sponsor ${supporter.name}`);
+    if (supporter.url) assert.ok(sponsorSection.includes(`href="${supporter.url}"`));
+    if (supporter.tier) {
+      const group = sponsorSection.match(new RegExp(`<div[^>]*data-tier="${supporter.tier.toLowerCase()}"[\\s\\S]*?<\\/ul>`))?.[0] ?? "";
+      assert.ok(group.includes(`alt="${name}"`), `Wrong tier for ${supporter.name}`);
+    }
+    const logo = await fetch(`${baseUrl}${supporter.logo}`);
+    assert.equal(logo.status, 200, `Missing logo for ${supporter.name}`);
+    assert.match(logo.headers.get("content-type"), /^image\//);
+    await logo.body?.cancel();
+  }
   if (currentEdition.team?.members.length === 0) {
     assert.ok(html.includes(currentEdition.team.announcement));
     assert.ok(!html.includes("/images/OrgTeam/"), "Past-year team profiles must not appear as the current team");

@@ -50,8 +50,13 @@ export const edition2027 = {
   sponsorship: {
     description: "Partner with BERC to support the next generation of energy leaders and help bring this year's conversations to life.",
     announcement: "2027 sponsors and partners will be announced as they are confirmed.",
-    // Add only confirmed 2027 supporters; the 2026 logos remain in the archive assets.
-    supporters: [],
+    supporters: [
+      { name: "PG&E", tier: "Silver", logo: "/images/2027/sponsors/pge.svg", url: "https://www.pge.com/" },
+      { name: "Southern California Edison", tier: "Silver", logo: "/images/2027/sponsors/socal-edison.svg", url: "https://www.sce.com/" },
+      { name: "InterAmerican Clean Energy Institute", tier: "Bronze", logo: "/images/2027/sponsors/interamerican.png", url: "https://www.cleanenergyamericas.org/" },
+      { name: "Bakar Labs for Energy & Materials", tier: "Bronze", logo: "/images/2027/sponsors/bakar-energy-materials.svg", url: "https://energy-materials.bakarlabs.org/" },
+      { name: "Lawrence Berkeley National Laboratory", tier: "Bronze", logo: "/images/2027/sponsors/berkeley-lab.png", url: "https://www.lbl.gov/" },
+    ],
   },
   eventDetails: {
     room: "Spieker Forum · Chou Hall, 6th floor",
